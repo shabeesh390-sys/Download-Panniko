@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Download Panniko — YouTube Video &amp; Audio Downloader</title>
+<meta name="description" content="Download Panniko lets you pull YouTube videos and audio in every quality, from 144p up to 4K, and MP3 up to 320kbps. Fast, free, no signup.">
+<meta name="theme-color" content="#0A0A0A">
+
+<!-- Fonts: Space Grotesk (display), Inter (body/UI), JetBrains Mono (data/utility) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="loading-screen" aria-hidden="true">
+  <div class="loader-mark">
+    <div class="loader-bars">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p class="loader-word">PANNIKO</p>
+  </div>
+</div>
+
+<!-- ============ AMBIENT BACKGROUND ============ -->
+<div class="bg-layer" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-aurora aurora-a"></div>
+  <div class="bg-aurora aurora-b"></div>
+  <div class="bg-aurora aurora-c"></div>
+  <div class="bg-glow" id="cursor-glow"></div>
+  <div class="bg-particles" id="particle-field"></div>
+  <div class="bg-noise"></div>
+</div>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <span class="nav-logo-mark">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M22 8.6c0-1.9-1.3-3.4-3-3.7C16 4.4 12 4.4 12 4.4s-4 0-7 .5c-1.7.3-3 1.8-3 3.7C1.7 10.4 1.7 12 1.7 12s0 1.6.3 3.4c0 1.9 1.3 3.4 3 3.7 3 .5 7 .5 7 .5s4 0 7-.5c1.7-.3 3-1.8 3-3.7.3-1.8.3-3.4.3-3.4s0-1.6-.3-3.4z" fill="#FF0000"/><path d="M9.8 15.2V8.8L15.5 12l-5.7 3.2z" fill="#0A0A0A"/></svg>
+      </span>
+      <span>Download<strong>Panniko</strong></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#converter">Converter</a>
+      <a href="#qualities">Qualities</a>
+      <a href="#features">Features</a>
+      <a href="#history">History</a>
+    </nav>
+    <a href="#converter" class="btn btn-nav magnetic">
+      <span>Start downloading</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="converter">
+    <div class="hero-eq" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="reveal-up eyebrow">
+      <span class="dot-live"></span> Every resolution. Every bitrate. Zero cost.
+    </div>
+
+    <h1 class="hero-title reveal-up" data-delay="1">
+      <span class="line">DOWNLOAD</span>
+      <span class="line accent-text">PANNIKO</span>
+    </h1>
+
+    <p class="hero-sub reveal-up" data-delay="2">
+      Download YouTube videos &amp; audio in the highest quality — <span class="u-accent">for free.</span>
+    </p>
+
+    <div class="url-card reveal-up" data-delay="3">
+      <div class="url-icon-anim" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"><path d="M22 8.6c0-1.9-1.3-3.4-3-3.7C16 4.4 12 4.4 12 4.4s-4 0-7 .5c-1.7.3-3 1.8-3 3.7C1.7 10.4 1.7 12 1.7 12s0 1.6.3 3.4c0 1.9 1.3 3.4 3 3.7 3 .5 7 .5 7 .5s4 0 7-.5c1.7-.3 3-1.8 3-3.7.3-1.8.3-3.4.3-3.4s0-1.6-.3-3.4z" fill="#FF0000"/><path d="M9.8 15.2V8.8L15.5 12l-5.7 3.2z" fill="#fff"/></svg>
+      </div>
+
+      <input
+        type="text"
+        id="url-input"
+        class="url-input"
+        placeholder="Paste a YouTube link — e.g. https://youtu.be/dQw4w9WgXcQ"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="YouTube video URL"
+      >
+
+      <div class="url-actions">
+        <button class="icon-btn" id="paste-btn" title="Paste from clipboard" aria-label="Paste">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="4" width="10" height="4" rx="1"/><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/></svg>
+        </button>
+        <button class="icon-btn" id="clear-btn" title="Clear input" aria-label="Clear">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <button class="btn btn-primary magnetic ripple" id="fetch-btn">
+          <span class="btn-glow"></span>
+          <span class="btn-label">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m0 0l-4-4m4 4l4-4"/><path d="M4 20h16"/></svg>
+            Fetch video
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <p class="hero-hint reveal-up" data-delay="4">
+      Tip: press <kbd>Ctrl</kbd>+<kbd>V</kbd> anywhere to paste a link, or <kbd>Enter</kbd> to fetch it instantly.
+    </p>
+  </section>
+
+  <!-- ============ LOADING SKELETON (preview) ============ -->
+  <section class="skeleton-section" id="skeleton-section" hidden>
+    <div class="preview-card skeleton-card">
+      <div class="sk sk-thumb"></div>
+      <div class="sk-lines">
+        <div class="sk sk-line w70"></div>
+        <div class="sk sk-line w40"></div>
+        <div class="sk sk-line w90"></div>
+        <div class="sk sk-line w60"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO PREVIEW ============ -->
+  <section class="preview-section" id="preview-section" hidden>
+    <div class="preview-card" id="preview-card">
+      <div class="preview-thumb-wrap">
+        <img id="preview-thumb" class="preview-thumb" alt="Video thumbnail" loading="lazy">
+        <span class="preview-duration" id="preview-duration">--:--</span>
+        <div class="thumb-shine"></div>
+      </div>
+      <div class="preview-info">
+        <h3 class="preview-title" id="preview-title">Video title</h3>
+        <p class="preview-channel" id="preview-channel">Channel name</p>
+
+        <div class="preview-meta">
+          <div class="meta-pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><span id="preview-views">0 views</span></div>
+          <div class="meta-pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span id="preview-date">Jan 1, 2026</span></div>
+          <div class="meta-pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17V7a2 2 0 0 1 2-2h9l5 5v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg><span id="preview-size">— MB est.</span></div>
+          <div class="meta-pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/></svg><span id="preview-res">1080p</span></div>
+        </div>
+
+        <div class="url-toolbar">
+          <button class="chip-btn" id="copy-url-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy link
+          </button>
+          <span class="format-tag" id="preview-format">MP4</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUALITY SELECTOR ============ -->
+  <section class="qualities" id="qualities">
+    <div class="section-head reveal-up">
+      <span class="section-eyebrow">02 / Choose your format</span>
+      <h2>Pick a quality, we'll handle the rest.</h2>
+      <p>Every resolution YouTube offers, plus studio-ready audio rips.</p>
+    </div>
+
+    <div class="tabs reveal-up">
+      <button class="tab active" data-tab="video" id="tab-video">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>
+        Video
+      </button>
+      <button class="tab" data-tab="audio" id="tab-audio">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Audio
+      </button>
+      <span class="tab-indicator" id="tab-indicator"></span>
+    </div>
+
+    <div class="quality-grid" id="video-grid">
+      <!-- populated by script.js -->
+    </div>
+    <div class="quality-grid" id="audio-grid" hidden>
+      <!-- populated by script.js -->
+    </div>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section class="progress-section" id="progress-section" hidden>
+    <div class="progress-card">
+      <div class="progress-top">
+        <span id="progress-label">Preparing your file…</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+        <div class="progress-beam"></div>
+      </div>
+      <div class="progress-eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features" id="features">
+    <div class="section-head reveal-up">
+      <span class="section-eyebrow">03 / Built to feel instant</span>
+      <h2>Everything a downloader should have.</h2>
+      <p>No clutter, no popups — just the tools that matter.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card reveal-up" data-delay="1">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M4 15l4-4 4 3 8-9"/></svg></div>
+        <h3>Every resolution</h3>
+        <p>From 144p up to full 4K UHD, pick exactly the file size you need.</p>
+      </div>
+      <div class="feature-card reveal-up" data-delay="2">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Studio-grade audio</h3>
+        <p>MP3 from 64 to 320kbps, plus M4A, AAC and lossless WAV rips.</p>
+      </div>
+      <div class="feature-card reveal-up" data-delay="3">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <h3>Instant fetch</h3>
+        <p>Metadata, thumbnail and quality list appear in under a second.</p>
+      </div>
+      <div class="feature-card reveal-up" data-delay="4">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></div>
+        <h3>Download history</h3>
+        <p>Your last downloads are saved locally so you can grab them again.</p>
+      </div>
+      <div class="feature-card reveal-up" data-delay="5">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 2v4M17 2v4M3 10h18"/></svg></div>
+        <h3>Keyboard-first</h3>
+        <p><kbd>Enter</kbd> to fetch, <kbd>Ctrl+V</kbd> to paste, <kbd>Esc</kbd> to clear — no mouse required.</p>
+      </div>
+      <div class="feature-card reveal-up" data-delay="6">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+        <h3>No account needed</h3>
+        <p>No sign-up, no watermark, no hidden fees. Paste, pick, download.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section class="history" id="history">
+    <div class="section-head reveal-up">
+      <span class="section-eyebrow">04 / Saved on this device</span>
+      <h2>Your recent downloads.</h2>
+      <p>Stored locally in your browser — nothing leaves your device.</p>
+    </div>
+
+    <div class="history-list" id="history-list">
+      <div class="history-empty" id="history-empty">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <p>Nothing here yet — your finished downloads will show up in this list.</p>
+      </div>
+    </div>
+
+    <button class="chip-btn" id="clear-history-btn" hidden>Clear history</button>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-glow" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#top" class="nav-logo">
+        <span class="nav-logo-mark">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M22 8.6c0-1.9-1.3-3.4-3-3.7C16 4.4 12 4.4 12 4.4s-4 0-7 .5c-1.7.3-3 1.8-3 3.7C1.7 10.4 1.7 12 1.7 12s0 1.6.3 3.4c0 1.9 1.3 3.4 3 3.7 3 .5 7 .5 7 .5s4 0 7-.5c1.7-.3 3-1.8 3-3.7.3-1.8.3-3.4.3-3.4s0-1.6-.3-3.4z" fill="#FF0000"/><path d="M9.8 15.2V8.8L15.5 12l-5.7 3.2z" fill="#0A0A0A"/></svg>
+        </span>
+        <span>Download<strong>Panniko</strong></span>
+      </a>
+      <p>Fast, free YouTube video &amp; audio downloads — built for people who just want the file.</p>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#converter">Converter</a>
+        <a href="#qualities">Qualities</a>
+        <a href="#features">Features</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#history">Download history</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Download Panniko. For personal use with content you have the rights to download.</p>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
